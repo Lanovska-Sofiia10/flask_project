@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+
+    {% include "admin_sidebar.html" %}
+
+    <div class="col-md-8 col-lg-8 p-4">
+      <h3 class="mb-4">Редагувати адміністратора</h3>
+
+      <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+          {{ form.name.label(class="form-label") }}
+          {{ form.name(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.username.label(class="form-label") }}
+          {{ form.username(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.email.label(class="form-label") }}
+          {{ form.email(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+          {{ form.password.label(class="form-label") }}
+          {{ form.password(class="form-control", placeholder="Введіть новий пароль") }}
+          <div class="form-text">❗ Пароль буде оновлено</div>
+        </div>
+
+        <div class="mb-3">
+          {{ form.is_superadmin.label(class="form-label") }}
+          {{ form.is_superadmin(class="form-select") }}
+        </div>
+
+        <div class="mt-4">
+          {{ form.submit(class="btn btn-primary") }}
+          <a href="{{ url_for('admin.admin_list') }}" class="btn btn-secondary ms-2">⬅ Назад</a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

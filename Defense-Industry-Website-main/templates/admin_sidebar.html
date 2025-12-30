@@ -1,0 +1,37 @@
+<div class="col-4 d-flex">
+  <!-- Бокова панель -->
+  <div class="bg-dark text-light p-3" style="width:240px; min-height:100vh;">
+    <h4 class="mb-4">Адмін панель</h4>
+
+    <!-- Ім'я поточного адміністратора -->
+    <div class="mb-3">
+      <strong>👤 {{ admin_name }}</strong>
+    </div>
+
+    <ul class="nav flex-column">
+
+      <!-- Продукти -->
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" href="{{ url_for('admin.dashboard') }}">Продукти</a>
+      </li>
+
+      <!-- Карусель -->
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" href="{{ url_for('admin.admin_carousel') }}">Карусель</a>
+      </li>
+
+      <!-- Адміністратори (видно ТІЛЬКИ супер адміну) -->
+      {% if current_user.is_superadmin %}
+      <li class="nav-item mb-2">
+        <a class="nav-link text-light" href="{{ url_for('admin.admin_list') }}">👑 Адміністратори</a>
+      </li>
+      {% endif %}
+
+      <!-- Вихід -->
+      <li class="nav-item mt-3">
+        <a class="nav-link text-danger" href="{{ url_for('auth.logout') }}">🚪 Вийти</a>
+      </li>
+
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Додати новий слайд каруселі</h2>
+<form method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    <table class="table">
+        {% for field in form %}
+            <tr>
+                <th>{{ field.label }}</th>
+                <td>
+                    {{ field(class_="form-control") }}
+                    {% if field.errors %}
+                        <ul class="text-danger">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+    <button type="submit" class="btn btn-success">Додати слайд</button>
+    <a href="{{ url_for('admin.admin_carousel') }}" class="btn btn-secondary">Назад</a>
+</form>
+{% endblock %}
